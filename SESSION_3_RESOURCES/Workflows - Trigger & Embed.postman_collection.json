@@ -1,0 +1,243 @@
+{
+  "info": {
+    "_postman_id": "78076402-d3c9-40b1-ac84-0ce48a868e8b",
+    "name": "Workflows - Trigger & Embed",
+    "description": "This collection includes the requests shown in the following [Docusign University](https://dsudevelopers.docusign.com) video:\n\n<video src=\"https://youtube.com/embed/N4B8DK5usMk\" alt=\"Docusign Agreement APIs: How to Trigger and Embed Workflows\" width=\"340\"></video>\n\n# 1\\. Set up auth\n\nThe collection uses collection-level auth. To set up:\n\n- Open the Postman environment you downloaded with this collection, then select it as the current environment.\n    \n- In your Docusign Developer account, open [Apps and Keys](https://apps-d.docusign.com/admin/apps-and-keys), then create a new app.\n    \n- Copy the **integration key**, then in the environment, paste it as the value of the **iKey** variable.\n    \n- Generate a **secret key** for your app, copy the value, then paste it as the value of the **iSec** variable.\n    \n- Copy the value of the **callbackUrl** variable from the Postman environment, then in your Docusign app configuration, paste the value as a **redirect URI**.\n    \n- Save your changes to the Docusign app configuration, then save your changes to the Postman environment.\n    \n- In the Workflows - Trigger & Embed collection, click the **Authorization** tab, scroll to the bottom, then click **Get New Access Token**.\n    \n- In the window that Postman opens, log into your Docusign Developer account and grant the requested permissions to Postman.\n    \n- When the access token is generated, click **Use Token**.\n    \n- Run the **Get user info** request to verify that your token works, and to obtain values for the userId and accountId variables.\n    \n\n# **2\\. Make requests**\n\nThe final 4 requests require a value for the `workflowId` environment variable.\n\nIn the response for the **Get workflows list** request, copy the **UUID** for one of the workflows returned in the response and paste it as the value for the `workflowId` environment variable.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "10789220"
+  },
+  "item": [
+    {
+      "name": "Get user info",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "pm.environment.set(\"userId\", jsonData.sub);",
+              "const defaultAccount = (jsonData.accounts.find(obj => obj.is_default === true) || jsonData.accounts[0]);",
+              "pm.environment.set(\"accountId\", defaultAccount.account_id);"
+            ],
+            "type": "text/javascript",
+            "packages": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://{{hostenv}}/oauth/userinfo",
+          "protocol": "https",
+          "host": [
+            "{{hostenv}}"
+          ],
+          "path": [
+            "oauth",
+            "userinfo"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get workflows list",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{maestroBaseUrl}}/{{workflowsApiVersion}}/workflows",
+          "host": [
+            "{{maestroBaseUrl}}"
+          ],
+          "path": [
+            "{{workflowsApiVersion}}",
+            "workflows"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get workflow trigger requirements",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{maestroBaseUrl}}/{{workflowsApiVersion}}/workflows/{{workflowId}}/trigger-requirements",
+          "host": [
+            "{{maestroBaseUrl}}"
+          ],
+          "path": [
+            "{{workflowsApiVersion}}",
+            "workflows",
+            "{{workflowId}}",
+            "trigger-requirements"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Trigger workflow",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const jsonData = pm.response.json();",
+              "pm.environment.set(\"instanceId\", jsonData.instance_id);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"instance_name\": \"Sato-20250708\",\n  \"trigger_inputs\": {\n    \"startDate\": \"2025-07-08\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{maestroBaseUrl}}/{{workflowsApiVersion}}/workflows/{{workflowId}}/actions/trigger",
+          "host": [
+            "{{maestroBaseUrl}}"
+          ],
+          "path": [
+            "{{workflowsApiVersion}}",
+            "workflows",
+            "{{workflowId}}",
+            "actions",
+            "trigger"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get workflow instance",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{maestroBaseUrl}}/{{workflowsApiVersion}}/workflows/{{workflowId}}/instances/{{instanceId}}",
+          "host": [
+            "{{maestroBaseUrl}}"
+          ],
+          "path": [
+            "{{workflowsApiVersion}}",
+            "workflows",
+            "{{workflowId}}",
+            "instances",
+            "{{instanceId}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cancel workflow instance",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{maestroBaseUrl}}/{{workflowsApiVersion}}/workflows/{{workflowId}}/instances/{{instanceId}}/actions/cancel",
+          "host": [
+            "{{maestroBaseUrl}}"
+          ],
+          "path": [
+            "{{workflowsApiVersion}}",
+            "workflows",
+            "{{workflowId}}",
+            "instances",
+            "{{instanceId}}",
+            "actions",
+            "cancel"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "auth": {
+    "type": "oauth2",
+    "oauth2": [
+      {
+        "key": "scope",
+        "value": "signature aow_manage extended",
+        "type": "string"
+      },
+      {
+        "key": "clientSecret",
+        "value": "{{iSec}}",
+        "type": "string"
+      },
+      {
+        "key": "clientId",
+        "value": "{{iKey}}",
+        "type": "string"
+      },
+      {
+        "key": "accessTokenUrl",
+        "value": "{{accessTokenUrl}}",
+        "type": "string"
+      },
+      {
+        "key": "authUrl",
+        "value": "{{authUrl}}",
+        "type": "string"
+      },
+      {
+        "key": "redirect_uri",
+        "value": "{{callbackUrl}}",
+        "type": "string"
+      },
+      {
+        "key": "grant_type",
+        "value": "authorization_code_with_pkce",
+        "type": "string"
+      },
+      {
+        "key": "tokenName",
+        "value": "Confidential Auth Code Grant",
+        "type": "string"
+      },
+      {
+        "key": "addTokenTo",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ]
+}
