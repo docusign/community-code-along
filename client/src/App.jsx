@@ -278,10 +278,7 @@ function App() {
 
       <section className="hero" aria-label="Docusign branded hero">
         <p className="eyebrow">Community code-along</p>
-        <h1>Bring agreements to life</h1>
-        <p className="lede">
-          This React + Express starter is themed with official Docusign brand colors and integrates with Docusign authentication.
-        </p>
+        <h1>In-App Workflow Integration</h1>
       </section>
 
       {!user && (
@@ -367,9 +364,6 @@ function App() {
                   <h3>Workflow Started</h3>
                   <p>
                     Workflow ID: <code>{workflowRunInfo.workflowId}</code>
-                  </p>
-                  <p>
-                    Account ID: <code>{workflowRunInfo.accountId}</code>
                   </p>
                   {!workflowEmbedUrl && !runningWorkflowId && (
                     <p className="empty-state">
