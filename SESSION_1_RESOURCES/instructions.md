@@ -1,15 +1,13 @@
 # [Getting Started with Docusign and Salesforce: Setup & Tooling | Community Code-Along Part 1](https://www.youtube.com/watch?v=Rj7B2MEHb48&list=PLXpRTgmbu4opiHswskeQFMr1K0NkrVPpq&index=1&pp=iAQBsAgC)
 
 ## Resources
-* Presentation Slides
 * [Community Code along support/submission thread](https://community.docusign.com/general-74/code-along-thread-build-and-share-your-workflow-26872)
 * [GitHub Link](https://github.com/docusign/community-code-along)
 * [Docusign Developer Center](developers.docusign.com)
-* Docusign Developer Console
 * [Docusign App Center](https://apps-d.docusign.com/app-center/)
-* Workflows Documentation
-* Extension App Documentation
-* Use Cases
+* [Workflows Documentation](https://developers.docusign.com/docs/maestro-api/maestro101/workflows/)
+* [Extension App Documentation](https://developers.docusign.com/extension-apps/)
+* [Use Cases](https://developers.docusign.com/use-cases/)
 
 
 ## Step 1: Sign up for a free Docusign Developer Account

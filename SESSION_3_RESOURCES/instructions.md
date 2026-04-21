@@ -1,5 +1,11 @@
 # [Embed & trigger workflows programmatically with the Docusign API | Part 3](https://www.youtube.com/watch?v=A7IRNP0_i_4&list=PLXpRTgmbu4opiHswskeQFMr1K0NkrVPpq&index=3)
 
+## Step 1. Update the trigger method in the workflow designer
+1. Go to the [workflow designer](https://apps-d.docusign.com/send/workflows/) and edit your desired workflow. </br><img src="../images/CCA-img3.1.1.png" width="800"/></br>
+2. Update the trigger method to "From an API Call" </br><img src="../images/CCA-img3.1.2.png" width="700"/></br><img src="../images/CCA-img3.1.3.png" width="500"/></br>
+3. Publish your changes.
+
+## Step 2. Run the GitHub project
 1. Open the project folder:
     ```
     cd community-code-along
@@ -12,7 +18,7 @@
 
 3. Open your browser to `http://localhost:5173`.
 4. Log in with your Docusign developer account. At this point you should be able to log in and see the follow error message:
-    </br><img src="../images/CCA-img3.1.1.png" width="700"/></br>
+    </br><img src="../images/CCA-img3.2.1.png" width="700"/></br>
 5. Open [server/services/workflowService.js](../server/services/workflowService.js).
 
 ## Step 1. Implement `getWorkflowDefinitions`
