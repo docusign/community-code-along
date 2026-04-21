@@ -1,9 +1,9 @@
 {
   "docusign": {
-    "integrationKey": "YOUR_INTEGRATION_KEY_HERE",
-    "secretKey": "YOUR_SECRET_KEY_HERE",
+    "integrationKey": "{INTEGRATION_KEY}",
+    "secretKey": "{SECRET_KEY}",
     "redirectUri": "http://localhost:5000/api/auth/callback",
     "environment": "demo",
-    "targetAccountId": null
+    "targetAccountId": "{TARGET_ACCOUNT_ID}"
   }
 }

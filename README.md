@@ -1,14 +1,16 @@
-# Node Express + React App
+# Community Code-Along
 
-A full-stack starter with:
-- `server/`: Node + Express API with Docusign OAuth
-- `client/`: React + Vite frontend with Docusign branded UI
+Starter code for an example client app that embeds a Docusign workflow.
+
+It includes:
+- `server/`: Node + Express backend with Docusign OAuth and Maestro API integration for workflow management.
+- `client/`: React + Vite frontend.
 
 ## Prerequisites
 
 - Node.js 20+
-- npm 10+
-- Docusign developer account (free sandbox available at https://www.docusign.com/developers/sandbox)
+- Npm 10+
+- Free [Docusign developer account](https://www.docusign.com/developers/sandbox)
 
 ## Setup
 
@@ -20,14 +22,17 @@ npm install --prefix server
 npm install --prefix client
 ```
 
-### 2. Configure Docusign OAuth
-
+### Configure Docusign integration details
 1. Copy the config template:
    ```bash
    cp config.example.json config.json
    ```
-
-2. Update `config.json` with your Docusign credentials:
+2. Log in to your Docusign Developer Account and navigate to the [Apps and Keys page](https://admindemo.docusign.com/authenticate?goTo=appsAndKeys).
+3. Create a new application and copy the Integration Key. Paste the value in the config.json as {INTEGRATION_KEY}.
+4. Add the following Redirect URI for your app:
+  * http://localhost:5000/api/auth/callback
+5. Click **ADD SECRET KEY** and save the generated key — this is your {SecretKey}.
+6. Review that your `config.json` has all the required Docusign credentials:
    - **Integration Key (IK)**: Found in your Docusign app settings
    - **Secret Key**: Also in your app settings
    - **Redirect URI**: Set to `http://localhost:5000/api/auth/callback` for local development
