@@ -12,7 +12,7 @@
 
 ## Step 1: Sign up for a free Docusign Developer Account
 1. Open the Docusign Developer Center at https://developers.docusign.com
-2. On the Developer Center, click Developer Account, then click Create account. </br><img src="../images/CCA-img1.1.1.png" width="1000"/></br>
+2. On the Developer Center, click Developer Account, then click Create account. </br><img src="../../images/CCA-img1.1.1.png" width="1000"/></br>
 3. Enter First Name, Last Name, Email, Company, Company, and partnership status if
 applicable. Use an email address not currently connected to an existing Docusign or
 Salesforce account. Click **Get Started**. </br><img src="../images/CCA-img1.1.2.png" width="500"/></br>
