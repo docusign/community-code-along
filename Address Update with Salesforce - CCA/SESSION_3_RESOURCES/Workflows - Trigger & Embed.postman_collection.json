@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "78076402-d3c9-40b1-ac84-0ce48a868e8b",
+    "_postman_id": "c30e59ce-b4ab-4f55-be30-5cd3d56adcd0",
     "name": "Workflows - Trigger & Embed",
     "description": "This collection includes the requests shown in the following [Docusign University](https://dsudevelopers.docusign.com) video:\n\n<video src=\"https://youtube.com/embed/N4B8DK5usMk\" alt=\"Docusign Agreement APIs: How to Trigger and Embed Workflows\" width=\"340\"></video>\n\n# 1\\. Set up auth\n\nThe collection uses collection-level auth. To set up:\n\n- Open the Postman environment you downloaded with this collection, then select it as the current environment.\n    \n- In your Docusign Developer account, open [Apps and Keys](https://apps-d.docusign.com/admin/apps-and-keys), then create a new app.\n    \n- Copy the **integration key**, then in the environment, paste it as the value of the **iKey** variable.\n    \n- Generate a **secret key** for your app, copy the value, then paste it as the value of the **iSec** variable.\n    \n- Copy the value of the **callbackUrl** variable from the Postman environment, then in your Docusign app configuration, paste the value as a **redirect URI**.\n    \n- Save your changes to the Docusign app configuration, then save your changes to the Postman environment.\n    \n- In the Workflows - Trigger & Embed collection, click the **Authorization** tab, scroll to the bottom, then click **Get New Access Token**.\n    \n- In the window that Postman opens, log into your Docusign Developer account and grant the requested permissions to Postman.\n    \n- When the access token is generated, click **Use Token**.\n    \n- Run the **Get user info** request to verify that your token works, and to obtain values for the userId and accountId variables.\n    \n\n# **2\\. Make requests**\n\nThe final 4 requests require a value for the `workflowId` environment variable.\n\nIn the response for the **Get workflows list** request, copy the **UUID** for one of the workflows returned in the response and paste it as the value for the `workflowId` environment variable.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "_exporter_id": "10789220"
+    "_exporter_id": "14772156"
   },
   "item": [
     {
@@ -47,12 +47,14 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{maestroBaseUrl}}/{{workflowsApiVersion}}/workflows",
+          "raw": "{{maestroBaseUrl}}/{{workflowsApiVersion}}/accounts/{{accountId}}/workflows",
           "host": [
             "{{maestroBaseUrl}}"
           ],
           "path": [
             "{{workflowsApiVersion}}",
+            "accounts",
+            "{{accountId}}",
             "workflows"
           ]
         }
@@ -65,12 +67,14 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{maestroBaseUrl}}/{{workflowsApiVersion}}/workflows/{{workflowId}}/trigger-requirements",
+          "raw": "{{maestroBaseUrl}}/{{workflowsApiVersion}}/accounts/{{accountId}}/workflows/{{workflowId}}/trigger-requirements",
           "host": [
             "{{maestroBaseUrl}}"
           ],
           "path": [
             "{{workflowsApiVersion}}",
+            "accounts",
+            "{{accountId}}",
             "workflows",
             "{{workflowId}}",
             "trigger-requirements"
@@ -100,7 +104,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"instance_name\": \"Sato-20250708\",\n  \"trigger_inputs\": {\n    \"startDate\": \"2025-07-08\"\n  }\n}",
+          "raw": "{\n  \"instance_name\": \"Example-123456789\",\n  \"trigger_inputs\": {\n    \"startDate\": \"2025-07-08\",\n    \"workflowBuilder\": \"Workflow Builder\",\n    \"workflowPreparer\": \"Workflow Preparer\"\n  }\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -108,12 +112,14 @@
           }
         },
         "url": {
-          "raw": "{{maestroBaseUrl}}/{{workflowsApiVersion}}/workflows/{{workflowId}}/actions/trigger",
+          "raw": "{{maestroBaseUrl}}/{{workflowsApiVersion}}/accounts/{{accountId}}/workflows/{{workflowId}}/actions/trigger",
           "host": [
             "{{maestroBaseUrl}}"
           ],
           "path": [
             "{{workflowsApiVersion}}",
+            "accounts",
+            "{{accountId}}",
             "workflows",
             "{{workflowId}}",
             "actions",
@@ -129,12 +135,14 @@
         "method": "GET",
         "header": [],
         "url": {
-          "raw": "{{maestroBaseUrl}}/{{workflowsApiVersion}}/workflows/{{workflowId}}/instances/{{instanceId}}",
+          "raw": "{{maestroBaseUrl}}/{{workflowsApiVersion}}/accounts/{{accountId}}/workflows/{{workflowId}}/instances/{{instanceId}}",
           "host": [
             "{{maestroBaseUrl}}"
           ],
           "path": [
             "{{workflowsApiVersion}}",
+            "accounts",
+            "{{accountId}}",
             "workflows",
             "{{workflowId}}",
             "instances",
@@ -150,18 +158,65 @@
         "method": "POST",
         "header": [],
         "url": {
-          "raw": "{{maestroBaseUrl}}/{{workflowsApiVersion}}/workflows/{{workflowId}}/instances/{{instanceId}}/actions/cancel",
+          "raw": "{{maestroBaseUrl}}/{{workflowsApiVersion}}/accounts/{{accountId}}/workflows/{{workflowId}}/instances/{{instanceId}}/actions/cancel",
           "host": [
             "{{maestroBaseUrl}}"
           ],
           "path": [
             "{{workflowsApiVersion}}",
+            "accounts",
+            "{{accountId}}",
             "workflows",
             "{{workflowId}}",
             "instances",
             "{{instanceId}}",
             "actions",
             "cancel"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get workflow instances list",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{maestroBaseUrl}}/{{workflowsApiVersion}}/accounts/{{accountId}}/workflows/{{workflowId}}/instances",
+          "host": [
+            "{{maestroBaseUrl}}"
+          ],
+          "path": [
+            "{{workflowsApiVersion}}",
+            "accounts",
+            "{{accountId}}",
+            "workflows",
+            "{{workflowId}}",
+            "instances"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get workflow instance",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{maestroBaseUrl}}/{{workflowsApiVersion}}/accounts/{{accountId}}/workflows/{{workflowId}}/instances/{{instanceId}}",
+          "host": [
+            "{{maestroBaseUrl}}"
+          ],
+          "path": [
+            "{{workflowsApiVersion}}",
+            "accounts",
+            "{{accountId}}",
+            "workflows",
+            "{{workflowId}}",
+            "instances",
+            "{{instanceId}}"
           ]
         }
       },
