@@ -4,15 +4,31 @@ const TODO_PREFIX = 'WORKSHOP TODO';
 
 export const getWorkflowDefinitions = async (args) => {
   // TODO(Session 3): Create the IAM SDK client and return workflows for accountId.
-  throw new Error(`${TODO_PREFIX}: Implement getWorkflowDefinitions with IamClient and client.maestro.workflows.getWorkflowsList`);
+  const client = new IamClient({accessToken: args.accessToken});
+  return client.maestro.workflows.getWorkflowsList({accountId: args.accountId});
 };
 
 export const getWorkflowTriggerRequirements = async (args) => {
   // TODO(Session 3): Create the IAM SDK client and fetch trigger requirements for workflowId.
-  throw new Error(`${TODO_PREFIX}: Implement getWorkflowTriggerRequirements with IamClient and client.maestro.workflows.getWorkflowTriggerRequirements`);
+  const client = new IamClient({accessToken: args.accessToken});
+  return client.maestro.workflows.getWorkflowTriggerRequirements({accountId: args.accountId, workflowId: args.workflowId});
 };
 
 export const triggerWorkflowInstance = async (args, payload) => {
   // TODO(Session 3): Validate required trigger inputs and trigger workflow via IAM SDK endpoint.
-  throw new Error(`${TODO_PREFIX}: Implement triggerWorkflowInstance with IamClient and client.maestro.workflows.triggerWorkflow`);
+  const client = new IamClient({ accessToken: args.accessToken });
+  const triggerPayload = {
+    instanceName: ,
+    triggerInputs: payload.triggerInputs || {},
+  };
+
+  const triggerResponse = await client.maestro.workflows.triggerWorkflow({
+    accountId: args.accountId,
+    workflowId: args.workflowId,
+    triggerWorkflow: triggerPayload,
+  });
+
+  return triggerResponse;
+
+  // throw new Error(`${TODO_PREFIX}: Implement triggerWorkflowInstance with IamClient and client.maestro.workflows.triggerWorkflow`);
 };
