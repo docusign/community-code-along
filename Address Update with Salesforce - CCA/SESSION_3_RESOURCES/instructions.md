@@ -70,13 +70,42 @@ OAuth is already implemented for this workshop branch.
 
 3. Open any workflow and verify required trigger fields load.
 
+### 3.3 Implement `triggerWorkflowInstance`
+1. Open `triggerWorkflowInstance` in [server/services/workflowService.js](../../server/services/workflowService.js).
+2. Use the method signature `(args, payload)`.
+3. Create an IAM client using `args.accessToken`.
+4. Build the request body object sent to the SDK as `triggerWorkflow`:
+
+   ```js
+   const triggerPayload = {
+     instanceName: 'test',
+     triggerInputs: payload.triggerInputs || {},
+   }
+   ```
+
+5. Trigger the workflow with the IAM SDK endpoint:
+
+   ```js
+   const triggerResponse = await client.maestro.workflows.triggerWorkflow({
+     accountId: args.accountId,
+     workflowId: args.workflowId,
+     triggerWorkflow: triggerPayload,
+   })
+   ```
+
+6. Return the raw SDK response:
+
+   ```js
+   return triggerResponse
+   ```
+
+7. Save and restart the server if needed.
+
 ## Step 4. Trigger and Embed Verification
 
-The `triggerWorkflowInstance` function is already wired to:
-- read trigger requirements
-- validate required trigger input values
-- call the trigger URL
-- return `instanceUrl` for embedding
+After implementing TODOs, `triggerWorkflowInstance` should:
+- call `client.maestro.workflows.triggerWorkflow(...)`
+- return the SDK response object (including `instanceUrl`)
 
 Verify end-to-end behavior:
 1. Open a workflow.

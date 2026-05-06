@@ -69,16 +69,14 @@ export const runWorkflow = async (req, res) => {
       return res.status(400).json({ error: 'Account ID not found in user info' });
     }
 
-    const triggerRequirements = await getWorkflowTriggerRequirements(args);
-    const result = await triggerWorkflowInstance(args, req.body || {}, triggerRequirements);
+    const result = await triggerWorkflowInstance(args, req.body || {});
 
     return res.status(200).json({
       workflowId,
       accountId: args.accountId,
-      instance: result.instance,
+      instance: result,
       instanceUrl: result.instanceUrl,
       embedUrl: result.instanceUrl,
-      triggerRequirements: result.triggerRequirements,
     });
   } catch (error) {
     return handleErrorResponse(error, res);
