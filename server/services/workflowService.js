@@ -1,4 +1,5 @@
 import { IamClient } from '@docusign/iam-sdk';
+import { TriggerWorkflowSuccess$inboundSchema } from '@docusign/iam-sdk/models/components';
 
 const TODO_PREFIX = 'WORKSHOP TODO';
 
@@ -22,13 +23,19 @@ export const triggerWorkflowInstance = async (args, payload) => {
     triggerInputs: payload.triggerInputs || {},
   };
 
-  const triggerResponse = await client.maestro.workflows.triggerWorkflow({
-    accountId: args.accountId,
-    workflowId: args.workflowId,
-    triggerWorkflow: triggerPayload,
-  });
-
-  return triggerResponse;
+  try {
+    return await client.maestro.workflows.triggerWorkflow({
+      accountId: args.accountId,
+      workflowId: args.workflowId,
+      triggerWorkflow: triggerPayload,
+    });
+  } catch (error) {
+    // SDK's generated matcher only accepts status 200, but Maestro returns 201 on a successful trigger
+    if (error?.name === 'APIError' && error.statusCode === 201 && error.contentType?.includes('application/json')) {
+      return TriggerWorkflowSuccess$inboundSchema.parse(JSON.parse(error.body));
+    }
+    throw error;
+  }
 
   // throw new Error(`${TODO_PREFIX}: Implement triggerWorkflowInstance with IamClient and client.maestro.workflows.triggerWorkflow`);
 };
