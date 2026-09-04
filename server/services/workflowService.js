@@ -18,7 +18,7 @@ export const triggerWorkflowInstance = async (args, payload) => {
   // TODO(Session 3): Validate required trigger inputs and trigger workflow via IAM SDK endpoint.
   const client = new IamClient({ accessToken: args.accessToken });
   const triggerPayload = {
-    instanceName: ,
+    instanceName: `workflow-${Date.now()}`,
     triggerInputs: payload.triggerInputs || {},
   };
 
